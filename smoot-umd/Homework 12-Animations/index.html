@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<style>
+#container {
+  width: 400px;
+  height: 400px;
+  position: relative;
+  background: yellow;
+}
+#animate {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  background-color: red;
+}
+</style>
+<body>
+
+<p><button onclick="start()">Start</button></p>
+<p><button onclick="pause()">Pause</button></p>
+<p><button onclick="reset()">Reset</button></p>
+<label for="speed">Speed</label>
+<input type="range" id="speed" min="1" max="5" value="1">
+
+<div id ="container">
+  <div id ="animate"></div>
+</div>
+
+<script>
+let box = document.getElementById("animate");
+let speed = document.getElementById("speed");
+
+let x = 0;
+let y = 0;
+let direction = "right";
+let running = false;
+let animationId;
+
+function move() {
+    if (!running) return;
+
+    let s = Number(speed.value);
+
+    if (direction == "right") {
+        x += s;
+        if (x >= 350) {
+            x = 350;
+            direction = "down";
+        }
+    }
+    else if (direction == "down") {
+        y += s;
+        if (y >= 350) {
+            y = 350;
+            direction = "left";
+        }
+    }
+    else if (direction == "left") {
+        x -= s;
+        if (x <= 0) {
+            x = 0;
+            direction = "up";
+        }
+    }
+    else if (direction == "up") {
+        y -= s;
+        if (y <= 0) {
+            y = 0;
+            direction = "right";
+        }
+    }
+
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+
+    animationId = requestAnimationFrame(move);
+}
+
+function start() {
+    if (!running) {
+        running = true;
+        move();
+    }
+}
+
+function pause() {
+    running = false;
+    cancelAnimationFrame(animationId);
+}
+
+function reset() {
+    pause();
+    x = 0;
+    y = 0;
+    direction = "right";
+    box.style.left = "0px";
+    box.style.top = "0px";
+}
+</script>
+
+</body>
+</html>
